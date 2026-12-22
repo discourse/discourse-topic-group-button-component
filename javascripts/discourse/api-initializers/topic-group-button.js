@@ -20,11 +20,11 @@ export default apiInitializer((api) => {
     action() {
       const topicButtonUrl = settings.topic_group_button_url;
       const url = topicButtonUrl
-        .replace("<TOPIC_ID>", this.get("topic.id"))
+        .replace("<TOPIC_ID>", this.topic.id)
         .replace("<USER_ID>", currentUser.id)
         .replace("<USERNAME>", currentUser.username)
-        .replace("<TOPIC_TITLE>", this.get("topic.title"))
-        .replace("<TOPIC_SLUG>", this.get("topic.slug"));
+        .replace("<TOPIC_TITLE>", this.topic.title)
+        .replace("<TOPIC_SLUG>", this.topic.slug);
 
       window.open(url, "_blank");
     },
